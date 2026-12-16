@@ -26,7 +26,8 @@ df = df.merge(meta[['Symbol', 'Industry']], on='Symbol', how='left')
 
 df.info()
 
-df.fillna(0, inplace=True)
+num_cols = df.select_dtypes(include="number").columns
+df[num_cols] = df[num_cols].fillna(0)
 
 df['Daily_Return_%'] = df.groupby('Symbol')['Close'].pct_change() * 100
 df['Price_Swing_%'] = ((df['High'] - df['Low']) / df['Open']) * 100
