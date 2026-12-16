@@ -7,7 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/1wju23pl7v_FaM8hxXp_vVxN9Obj5-0v4
 """
 
-!pip install streamlit
+
 
 import pandas as pd
 import numpy as np
@@ -156,6 +156,3 @@ print("Confusion Matrix:\n", confusion_matrix(y_test, predictions))
 # 
 # st.subheader(f"{selected_stock} - Trading Volume")
 # st.bar_chart(stock_data.set_index('Date')['Volume'])
-
-!streamlit run app.py &>/content/log.txt &
-!npx -y localtunnel --port 8501
